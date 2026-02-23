@@ -1,0 +1,23 @@
+{
+  "name": "cursor-ai-workshop",
+  "version": "1.0.0",
+  "description": "AI-Driven Engineering with Cursor — FinTech Workshop Starter Template",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/presentation/server.ts",
+    "start": "bun run src/presentation/server.ts",
+    "test": "bun test",
+    "test:e2e": "bunx playwright test",
+    "test:e2e:ui": "bunx playwright test --ui",
+    "lint": "bunx tsc --noEmit",
+    "seed": "bun run src/infrastructure/database/seed.ts"
+  },
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
