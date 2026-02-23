@@ -21,56 +21,64 @@ open http://localhost:3000
 
 ## Tech Stack
 
-| Layer          | Technology                  |
-| -------------- | --------------------------- |
-| Runtime        | Bun                         |
-| Language       | TypeScript (strict)         |
-| Architecture   | Domain-Driven Design (DDD)  |
-| Web Framework  | Hono                        |
-| Unit Tests     | bun:test                    |
-| E2E Tests      | Playwright + Page Object    |
-| Deployment     | Railway + Docker            |
+| Layer          | Technology                                      |
+| -------------- | ----------------------------------------------- |
+| Runtime        | Bun                                             |
+| Language       | TypeScript (strict)                             |
+| Architecture   | Domain-Driven Design (DDD)                      |
+| Web Framework  | Hono                                            |
+| Unit Tests     | bun:test                                        |
+| E2E Tests      | Playwright + Page Object Model                  |
+| UI/UX Skill    | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| Deployment     | Railway + Docker                                |
 
 ## Project Structure
 
 ```
 cursor-ai-workshop/
-├── .cursor/rules/           # AI Persona rules (Slide 6)
-│   ├── general.md           # Global project rules
-│   ├── backend-ddd.md       # Backend DDD expert
-│   ├── qa-playwright.md     # QA automation expert
-│   ├── frontend-ux.md       # UX/UI pro max skill
-│   └── railway-deploy.md    # DevOps deployment expert
+├── .cursor/
+│   ├── rules/                       # AI Persona rules (Slide 6)
+│   │   ├── general.md               #   Global project rules
+│   │   ├── backend-ddd.md           #   Backend DDD expert
+│   │   ├── qa-playwright.md         #   QA automation expert
+│   │   ├── frontend-ux.md           #   Frontend UX/UI expert
+│   │   └── railway-deploy.md        #   DevOps deployment expert
+│   └── skills/                      # AI Skills (Slide 7)
+│       └── ui-ux-pro-max/           #   Design intelligence engine
+│           ├── SKILL.md             #     Skill activation rules
+│           ├── scripts/             #     Search & design system generator
+│           └── data/                #     67 styles, 96 palettes, 57 fonts,
+│                                    #     25 charts, 100 reasoning rules
 ├── src/
-│   ├── domain/              # Pure business logic (no external deps)
-│   │   ├── aggregates/      # Wallet aggregate root
-│   │   ├── entities/        # Transaction entity
-│   │   ├── value-objects/   # Money, WalletId, TransactionId
-│   │   ├── events/          # Domain events
-│   │   └── errors/          # Domain-specific errors
-│   ├── application/         # Use cases & orchestration
-│   │   ├── use-cases/       # CreateWallet, Deposit, Withdraw
-│   │   ├── ports/           # Repository interfaces
-│   │   └── dtos/            # Data transfer objects
-│   ├── infrastructure/      # External world implementations
-│   │   ├── repositories/    # In-memory repository implementations
-│   │   └── database/        # Seed scripts
-│   └── presentation/        # HTTP layer
-│       ├── routes/          # Hono route handlers
-│       ├── middlewares/      # Error handling
-│       ├── views/           # (Workshop: add UI components here)
-│       └── server.ts        # Application entry point
+│   ├── domain/                      # Pure business logic (no external deps)
+│   │   ├── aggregates/              #   Wallet aggregate root
+│   │   ├── entities/                #   Transaction entity
+│   │   ├── value-objects/           #   Money, WalletId, TransactionId
+│   │   ├── events/                  #   Domain events
+│   │   └── errors/                  #   Domain-specific errors
+│   ├── application/                 # Use cases & orchestration
+│   │   ├── use-cases/               #   CreateWallet, Deposit, Withdraw
+│   │   ├── ports/                   #   Repository interfaces
+│   │   └── dtos/                    #   Data transfer objects
+│   ├── infrastructure/              # External world implementations
+│   │   ├── repositories/            #   In-memory repository implementations
+│   │   └── database/                #   Seed scripts
+│   └── presentation/                # HTTP layer
+│       ├── routes/                  #   Hono route handlers
+│       ├── middlewares/             #   Error handling
+│       ├── views/                   #   (Workshop: add UI components here)
+│       └── server.ts               #   Application entry point
 ├── tests/
-│   ├── unit/                # Domain logic unit tests
+│   ├── unit/                        # Domain logic unit tests
 │   ├── e2e/
-│   │   ├── pages/           # Page Object Model classes
-│   │   └── specs/           # E2E test specifications
-│   └── setup.ts             # Test preload
-├── public/                  # Static frontend files
-│   └── index.html           # Wallet management UI
-├── Dockerfile               # Bun-optimized Docker image
-├── railway.json             # Railway deployment config
-└── playwright.config.ts     # Playwright configuration
+│   │   ├── pages/                   #   Page Object Model classes
+│   │   └── specs/                   #   E2E test specifications
+│   └── setup.ts                     #   Test preload
+├── public/
+│   └── index.html                   # Wallet management UI
+├── Dockerfile                       # Bun-optimized Docker image
+├── railway.json                     # Railway deployment config
+└── playwright.config.ts             # Playwright configuration
 ```
 
 ## Available Commands
@@ -114,31 +122,60 @@ curl -X POST http://localhost:3000/api/wallets/<WALLET_ID>/withdraw \
   -d '{"amountInCents": 50000, "currency": "THB"}'
 ```
 
-## .cursor/rules — AI Personas (Slide 6)
+## AI Configuration
 
-This project uses **modular AI rules** that activate based on the file you're editing:
+### .cursor/rules — Modular AI Personas (Slide 6)
 
-| File Pattern          | AI Persona Activated     | Rule File            |
-| --------------------- | ------------------------ | -------------------- |
-| `src/domain/**`       | Backend DDD Expert       | `backend-ddd.md`     |
-| `src/application/**`  | Backend DDD Expert       | `backend-ddd.md`     |
-| `tests/**/*.spec.ts`  | QA Playwright Expert     | `qa-playwright.md`   |
-| `**/*.css`, `**/*.html` | UX/UI Pro Max          | `frontend-ux.md`     |
-| `Dockerfile`, `railway.json` | DevOps Expert     | `railway-deploy.md`  |
+Contextual rules that activate based on the file you're editing:
+
+| File Pattern                         | AI Persona Activated     | Rule File            |
+| ------------------------------------ | ------------------------ | -------------------- |
+| `src/domain/**`, `src/application/**`| Backend DDD Expert       | `backend-ddd.md`     |
+| `src/infrastructure/**`             | Backend DDD Expert       | `backend-ddd.md`     |
+| `tests/**/*.spec.ts`                | QA Playwright Expert     | `qa-playwright.md`   |
+| `**/*.css`, `**/*.html`, `**/*.tsx`  | Frontend UX/UI Expert    | `frontend-ux.md`     |
+| `Dockerfile`, `railway.json`        | DevOps Expert            | `railway-deploy.md`  |
+| All files                            | General Standards        | `general.md`         |
+
+### .cursor/skills — UI/UX Pro Max (Slide 7)
+
+Integrated [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) providing:
+
+- **67 UI Styles** — Glassmorphism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI, and more
+- **96 Color Palettes** — Industry-specific palettes for FinTech, SaaS, Healthcare, etc.
+- **57 Font Pairings** — Curated typography combinations with Google Fonts
+- **25 Chart Types** — Recommendations for dashboards (OHLC, Candlestick, Heatmap, etc.)
+- **100 Reasoning Rules** — Industry-specific design system generation engine
+- **99 UX Guidelines** — Best practices, anti-patterns, and accessibility rules
+
+The skill auto-activates when you request UI/UX work. Example prompts:
+
+```
+Build a dashboard for real-time market data with OHLC charts
+Design a POS screen that is accessible and easy to use
+Create a wallet transfer form with inline validation
+```
+
+You can also generate a complete design system via CLI:
+
+```bash
+python3 .cursor/skills/ui-ux-pro-max/scripts/search.py "fintech banking" --design-system -p "FinWallet"
+```
 
 ## Workshop Exercises (Slide 9 — 90 Minutes)
 
 ### Step 1: Clone & Setup (10 min)
 - Clone this repo
 - Run `bun install`
-- Start the dev server and explore the UI
-- Browse the `.cursor/rules/` folder
+- Start the dev server and explore the UI at http://localhost:3000
+- Browse `.cursor/rules/` and `.cursor/skills/` folders
 
 ### Step 2: PM/Design — Mock UI (20 min)
 - Use Cursor Chat to enhance the wallet UI
 - Try: *"Add a transaction history section below each wallet card"*
 - Try: *"Create a dark/light theme toggle"*
 - Try: *"Add a transfer form between two wallets"*
+- Try: *"Generate a design system for our FinTech wallet app"*
 
 ### Step 3: Dev — Domain Logic (30 min)
 - Implement the `TransferFundsUseCase` (transfer between wallets)
@@ -168,6 +205,8 @@ railway up
 ```
 
 Or simply push to GitHub and connect the repo in Railway dashboard for auto-deploy.
+
+The included `Dockerfile` is optimized for Bun with multi-stage builds, and `railway.json` configures health checks at `/health` for zero-downtime deployments.
 
 ## License
 
